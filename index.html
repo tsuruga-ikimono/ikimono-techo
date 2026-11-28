@@ -230,7 +230,7 @@ function drawMap(id,c,big){
   if(typeof L==="undefined"){el.innerHTML='<p class="empty" style="padding:12px">'+(pts.length?pts.map(r=>esc(r.n)+" "+c[r.n]+"種").join("・"):"まだ記録がありません")+"</p>";return}
   let m=MAPS[id];
   if(!m){m=MAPS[id]={map:L.map(el,{zoomControl:big,dragging:big,touchZoom:big,scrollWheelZoom:false,doubleClickZoom:big,boxZoom:false,keyboard:big,attributionControl:true}),layer:null};
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m.map);}
+    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{minZoom:5,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'}).addTo(m.map);}
   if(m.layer)m.layer.remove();
   const mx=Math.max(1,...pts.map(r=>c[r.n]));
   m.layer=L.layerGroup(pts.map(r=>{const n=c[r.n],d=Math.round(30+26*Math.sqrt(n/mx));
