@@ -6,6 +6,7 @@
 <title>敦賀発 いきもの手帖</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 観察好きのやさしい手帖。記録はきちんと
@@ -73,6 +74,9 @@ main{padding:14px max(4vw,12px) 40px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .count{font-size:14px;color:var(--sub);margin:12px 2px 8px}
 .fig{position:relative}.fig svg{width:100%;height:auto;display:block;border-radius:10px}
+.lmap{height:230px;border-radius:10px;overflow:hidden;z-index:0;background:var(--band)}#mapBig.lmap{height:min(70vh,460px)}
+.rm{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:14px;border:2px solid #2E6B45;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Noto Sans JP",sans-serif}
+.rmw{background:none;border:0}.leaflet-container{font:inherit}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
 .ov{position:fixed;inset:0;background:rgba(10,20,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
 .ov.on{display:flex}
@@ -136,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="card"><div class="lab"><h2>なかまから探す</h2></div><div class="groups" id="topgroups"></div></div>
 <div class="card"><div class="lab"><h2 id="monthTitle">今月見られる生き物</h2><a href="#zukan">すべて見る</a></div><div class="grid" id="monthGrid"></div></div>
 <div class="card"><div class="lab"><h2>記事・新着</h2><a href="#kiji">すべて見る</a></div><ul class="news" id="newsTop"></ul></div>
-<div class="card"><div class="lab"><h2>冒険の地図</h2><a href="#map">大きく見る</a></div><div class="fig" id="mapTop"></div></div>
+<div class="card"><div class="lab"><h2>冒険の地図</h2><a href="#map">大きく見る</a></div><div class="lmap" id="mapTop" role="img" aria-label="記録がある地域と種数の地図"></div></div>
 </section>
 
 <section id="v-zukan" hidden>
@@ -155,7 +159,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </section>
 
 <section id="v-map" hidden>
-<div class="card"><div class="lab"><h2>冒険の地図</h2></div><div class="fig" id="mapBig"></div><p class="note" id="mapNote"></p></div>
+<div class="card"><div class="lab"><h2>冒険の地図</h2></div><div class="lmap" id="mapBig" role="img" aria-label="記録がある地域と種数の地図"></div><p class="note" id="mapNote"></p></div>
 <div class="card"><div class="lab"><h2>地域ごとの種数</h2></div><ul class="news" id="regList"></ul></div>
 </section>
 
@@ -174,6 +178,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </main>
 <footer>敦賀発 いきもの手帖 · 写真の無断転載はご遠慮ください</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg" id="dlg"></div></div>
 
 <script>
@@ -192,7 +197,8 @@ function toRecs(t){
       st:g(r,"状態"),q:g(r,"写真の質"),rep:g(r,"代表")==="★",memo:g(r,"メモ")};
   });
 }
-const REGIONS=[{n:"敦賀",x:160,y:66,home:1},{n:"美浜",x:92,y:62},{n:"滋賀",x:150,y:124},{n:"長野",x:296,y:100}];
+/* 地域の位置(緯度・経度)。新しい地域に行ったら1行足す */
+const REGIONS=[{n:"敦賀",lat:35.645,lng:136.055,home:1},{n:"美浜",lat:35.600,lng:135.940},{n:"滋賀",lat:35.250,lng:136.100},{n:"長野",lat:36.200,lng:138.000}];
 const GROUPS=["昆虫","クモ","貝","両生類","爬虫類","鳥","哺乳類"];
 const NOW=new Date().getMonth()+1;
 const $=id=>document.getElementById(id);
@@ -218,12 +224,24 @@ function card(s){
 function regionCounts(sp){
   const c={};for(const s of sp){if(s.unk)continue;const rs=new Set(s.recs.filter(r=>!r.hid&&r.reg).map(r=>r.reg));rs.forEach(x=>c[x]=(c[x]||0)+1)}return c;
 }
-function mapSvg(c,big){
-  const mx=Math.max(1,...Object.values(c));
-  const dots=REGIONS.map(r=>{const n=c[r.n]||0,rad=n?12+14*Math.sqrt(n/mx):10,fill=r.home?"#4FA36A":"#fff",tc=r.home?"#fff":"#2E6B45";
-    return `<g><circle cx="${r.x}" cy="${r.y}" r="${rad}" fill="${n||r.home?fill:"#F4F8F1"}" stroke="#2E6B45" stroke-opacity=".25"/><text x="${r.x}" y="${r.y+5}" text-anchor="middle" fill="${n||r.home?tc:"#8AA394"}" font-size="14" font-weight="700">${n}</text>${big?`<text x="${r.x}" y="${r.y+rad+16}" text-anchor="middle" fill="#2E6B45" font-size="12">${esc(r.n)}</text>`:""}</g>`}).join("");
-  return `<svg viewBox="0 0 360 ${big?190:170}" role="img" aria-label="地域ごとの種数の地図"><rect width="360" height="${big?190:170}" fill="#CFE6EF"/><path d="M0 55 Q40 40 70 50 Q95 32 120 46 Q140 40 160 52 Q200 32 240 40 Q290 30 360 34 L360 190 L0 190 Z" fill="#DDEED3"/><ellipse cx="150" cy="124" rx="12" ry="26" fill="#CFE6EF"/>${dots}</svg>`;
+const MAPS={};
+function drawMap(id,c,big){
+  const el=$(id),pts=REGIONS.filter(r=>c[r.n]>0);
+  if(typeof L==="undefined"){el.innerHTML='<p class="empty" style="padding:12px">'+(pts.length?pts.map(r=>esc(r.n)+" "+c[r.n]+"種").join("・"):"まだ記録がありません")+"</p>";return}
+  let m=MAPS[id];
+  if(!m){m=MAPS[id]={map:L.map(el,{zoomControl:big,dragging:big,touchZoom:big,scrollWheelZoom:false,doubleClickZoom:big,boxZoom:false,keyboard:big,attributionControl:true}),layer:null};
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(m.map);}
+  if(m.layer)m.layer.remove();
+  const mx=Math.max(1,...pts.map(r=>c[r.n]));
+  m.layer=L.layerGroup(pts.map(r=>{const n=c[r.n],d=Math.round(30+26*Math.sqrt(n/mx));
+    return L.marker([r.lat,r.lng],{icon:L.divIcon({className:"rmw",iconSize:[d,d],html:`<div class="rm" style="width:${d}px;height:${d}px;background:${r.home?"#4FA36A":"#fff"};color:${r.home?"#fff":"#2E6B45"}">${n}</div>`}),title:r.n+" "+n+"種",keyboard:big})
+      .on("click",()=>{S.reg=r.n;S.g="";render();location.hash="#zukan"})
+      .bindTooltip(esc(r.n)+" "+n+"種",{direction:"top",offset:[0,-d/2]})})).addTo(m.map);
+  m.pts=pts;fit(id);
 }
+function fit(id){const m=MAPS[id];if(!m)return;m.map.invalidateSize();const p=m.pts||[];
+  if(!p.length)m.map.setView([35.645,136.055],9);else if(p.length===1)m.map.setView([p[0].lat,p[0].lng],10);
+  else m.map.fitBounds(L.latLngBounds(p.map(r=>[r.lat,r.lng])),{padding:[40,40],maxZoom:10});}
 function news(sp,n){
   const items=sp.filter(s=>!s.unk).map(s=>{const d=s.recs.map(r=>r.date).filter(Boolean).sort()[0];return d&&{s,d}}).filter(Boolean).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,n);
   return items.length?items.map(({s,d})=>`<li><svg aria-hidden="true"><use href="${ic(s.grp)}"/></svg><span>${esc(s.name)}を初記録</span><small>${esc(d)}</small></li>`).join(""):'<li class="empty">新着はまだありません。</li>';
@@ -234,17 +252,18 @@ function groupsHtml(sp,sel){
 function render(){
   const sp=species(),named=sp.filter(s=>!s.unk),unk=sp.filter(s=>s.unk),rc=regionCounts(sp);
   $("s-sp").textContent=named.length;$("s-ph").textContent=recs().length;$("s-un").textContent=unk.length;
-  const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n}));
-  $("regchips").innerHTML=[...REGIONS,...extra].map(r=>`<button class="chip${r.home?" home":""}" data-reg="${esc(r.n)}">${esc(r.n)} ${rc[r.n]||0}</button>`).join("");
+  const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n})),shown=[...REGIONS,...extra].filter(r=>rc[r.n]>0);
+  $("regchips").innerHTML=shown.map(r=>`<button class="chip${r.home?" home":""}" data-reg="${esc(r.n)}">${esc(r.n)} ${rc[r.n]||0}</button>`).join("");
   $("topgroups").innerHTML=groupsHtml(sp,"");
   $("monthTitle").textContent=`今月見られる生き物(${NOW}月)`;
   const mon=named.filter(s=>s.months.has(NOW));
   $("monthGrid").innerHTML=mon.length?mon.slice(0,4).map(card).join(""):`<p class="empty" style="grid-column:1/-1">${NOW}月の記録はまだありません。記録が増えると、ここに自動で並びます。</p>`;
   $("newsTop").innerHTML=news(sp,3);$("newsAll").innerHTML=news(sp,50);
-  $("mapTop").innerHTML=mapSvg(rc,false);$("mapBig").innerHTML=mapSvg(rc,true);
+  drawMap("mapTop",rc,false);drawMap("mapBig",rc,true);
   const noReg=named.filter(s=>s.recs.every(r=>!r.reg)).length,hid=named.filter(s=>s.hid).length;
   $("mapNote").textContent=[hid?`保護のため地域を伏せた ${hid}種は地図に含めていません。`:"",noReg?`地域が未記入の ${noReg}種があります(台帳で地域を選ぶと反映されます)。`:""].join("");
-  $("regList").innerHTML=[...REGIONS,...extra].map(r=>`<li><span>${esc(r.n)}</span><small>${rc[r.n]||0}種</small></li>`).join("");
+  $("regList").innerHTML=shown.length?shown.map(r=>`<li><span>${esc(r.n)}</span><small>${rc[r.n]}種</small></li>`).join(""):'<li class="empty">まだ記録がありません。</li>';
+  const miss=extra.map(r=>r.n);if(miss.length)$("mapNote").textContent+=`「${miss.join("・")}」は地図の位置が未登録です。`;
   $("bgrid").innerHTML=unk.length?unk.map(card).join(""):'<p class="empty" style="grid-column:1/-1">名前募集中の記録は、今はありません。</p>';
   const regs=[...new Set(recs().map(r=>r.reg).filter(Boolean))],envs=[...new Set(recs().map(r=>r.env).filter(Boolean))];
   if(S.reg&&!regs.includes(S.reg))S.reg="";if(S.env&&!envs.includes(S.env))S.env="";
@@ -282,6 +301,7 @@ function route(){
   for(const v of ["top","zukan","kiji","map","bosyu","about"])$("v-"+v).hidden=v!==ok;
   document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+ok?"page":"false"));
   window.scrollTo(0,0);
+  if(typeof L!=="undefined")setTimeout(()=>{fit("mapTop");fit("mapBig")},50);
 }
 document.addEventListener("click",e=>{
   const t=e.target;
