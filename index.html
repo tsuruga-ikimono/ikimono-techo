@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>敦賀発 いきもの手帖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 観察好きのやさしい手帖。記録はきちんと
+   IDEA: 野外観察ノート。カード=標本ラベル、月の帯=観察の暦
+   PICTURE: 本物の写真が主役。なかまアイコンが案内役
+   COLOUR and TYPE: 若葉色の地、森の緑、差し色に黄 / Zen Maru Gothic + Noto Sans JP
+   LAYOUT: タブ → 数字 → 今月 → 新着 → 地図(トップ)。図鑑・名前募集中は絞り込み付きの一覧 */
+:root{color-scheme:light dark;
+--bg:light-dark(#EEF5E9,#121A15);--card:light-dark(#fff,#1B2620);--soft:light-dark(#F4F8F1,#22302A);--ink:light-dark(#1D2A22,#E6EEE8);--sub:light-dark(#4F6B57,#A7B9AC);
+--g:light-dark(#2E7D4F,#5FB57F);--gd:light-dark(#24553A,#CFE6D5);--head:light-dark(#D7EACD,#1E3127);--line:light-dark(#E0EADA,#2C3B33);--band:light-dark(#E3EDDA,#2A3A31);
+--warn:light-dark(#FFF4D1,#3A3216);--warnink:light-dark(#7A5A06,#F2D27A);--sun:#F2C230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--head);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;padding:12px max(4vw,14px) 0}
+.brand h1{font-size:20px;color:var(--gd)}.brand p{margin:0;font-size:12px;color:var(--sub)}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,10px) 0;scrollbar-width:none}
+nav a{flex:none;padding:10px 10px 9px;text-decoration:none;color:var(--sub);font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+nav a[aria-current=page]{color:var(--gd);font-weight:700;border-color:var(--g)}
+.pv{background:var(--warn);color:var(--warnink);font-size:13px;padding:8px max(4vw,14px);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.sw{display:inline-flex;border:1.5px solid var(--warnink);border-radius:999px;overflow:hidden}
+.sw button{border:0;background:none;padding:6px 12px;min-height:36px;cursor:pointer;color:var(--warnink)}
+.sw button[aria-pressed=true]{background:var(--warnink);color:var(--warn)}
+main{padding:14px max(4vw,12px) 40px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
+.lab h2{font-size:18px}.lab a{font-size:14px;color:var(--g);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st{background:var(--soft);border-radius:10px;padding:8px 10px;text-decoration:none;color:inherit}
+.st small{display:block;font-size:12px;color:var(--sub)}.st b{font-size:24px;font-weight:700}
+.st.w{background:var(--warn)}.st.w small,.st.w b{color:var(--warnink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:14px;color:var(--gd)}
+.chip[aria-pressed=true],.chip.home{background:var(--g);border-color:var(--g);color:#fff}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;text-align:center}
+.groups button{border:0;background:none;cursor:pointer;font-size:12px;color:var(--sub);padding:4px 0;border-radius:10px}
+.groups button[aria-pressed=true]{background:var(--soft);color:var(--gd);font-weight:700}
+.groups svg{width:44px;height:44px;display:block;margin:0 auto 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.sp{background:var(--soft);border:0;border-radius:12px;overflow:hidden;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s}
+.sp:hover{transform:translateY(-2px)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--band)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .ic{position:absolute;right:6px;top:6px;width:30px;height:30px;background:#fff;border-radius:50%;padding:2px}
+.ph .bd{position:absolute;left:6px;top:6px;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--warn);color:var(--warnink)}
+.ph .np{position:absolute;left:6px;bottom:6px;font-size:11px;padding:2px 8px;border-radius:999px;background:#1D2A22;color:#fff}
+.sp .in{padding:8px 10px 10px}.sp h3{font-size:15px}
+.sp .f{font-size:12px;color:var(--sub)}
+.mb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:6px}
+.mb i{height:7px;border-radius:2px;background:var(--band);display:block}
+.mb i.o{background:var(--g)}.mb i.n{outline:1.5px solid var(--ink);outline-offset:1px}
+.mbl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;font-size:11px;color:var(--sub);text-align:center;margin-top:3px}
+.big .mb i{height:24px;border-radius:4px}
+.news{list-style:none;margin:0;padding:0}
+.news li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.news li:first-child{border-top:0}
+.news svg{width:28px;height:28px;flex:none}.news small{color:var(--sub);margin-left:auto;white-space:nowrap}
+.empty{color:var(--sub);font-size:14px;padding:6px 0}
+.filters{display:grid;gap:10px}
+.filters input,.filters select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.count{font-size:14px;color:var(--sub);margin:12px 2px 8px}
+.fig{position:relative}.fig svg{width:100%;height:auto;display:block;border-radius:10px}
+.note{font-size:12px;color:var(--sub);margin-top:8px}
+.ov{position:fixed;inset:0;background:rgba(10,20,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.ov.on{display:flex}
+.dlg{background:var(--card);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0}
+@media(min-width:700px){.ov{align-items:center}.dlg{border-radius:18px}}
+.dlg .hero{position:relative;background:#000}.dlg .hero img{width:100%;max-height:60vh;object-fit:contain;display:block}
+.dlg .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px;cursor:pointer}
+.dlg .body{padding:16px}
+.dlg h2{font-size:24px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--gd);margin:6px 6px 0 0}
+.tag.u{background:var(--warn);color:var(--warnink)}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 10px;margin:14px 0;font-size:14px}
+dt{color:var(--sub)}dd{margin:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;cursor:pointer;background:none;width:96px}
+.thumbs button[aria-current=true]{border-color:var(--g)}
+.thumbs img{width:96px;height:72px;object-fit:cover;display:block}
+.thumbs span{display:block;font-size:11px;color:var(--sub);padding:2px 4px;text-align:left}
+.btn{display:block;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.s{background:var(--soft);color:var(--gd)}
+.msg{font-size:13px;color:var(--warnink);background:var(--warn);border-radius:10px;padding:8px 10px;margin-top:8px;display:none}
+.about p{margin:0 0 10px}.about ol{margin:0;padding-left:1.3em}
+footer{background:var(--head);color:var(--gd);font-size:13px;padding:16px max(4vw,14px);text-align:center}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-mantis" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DFF0D6"/><path d="M20 22 L16 34 M20 22 L25 34" stroke="#3F8A55" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="20" cy="25" rx="3.5" ry="8" fill="#5DB074"/><path d="M17 18 Q10 16 11 10 M23 18 Q30 16 29 10" stroke="#3F8A55" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M13 9 L27 9 L20 18 Z" fill="#5DB074"/><circle cx="14.5" cy="10" r="3" fill="#fff"/><circle cx="25.5" cy="10" r="3" fill="#fff"/><circle cx="15" cy="10.5" r="1.4" fill="#1D2A22"/><circle cx="25" cy="10.5" r="1.4" fill="#1D2A22"/></symbol>
+<symbol id="i-昆虫" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#FFF2C9"/><ellipse cx="13" cy="15" rx="7" ry="8" fill="#F2C230"/><ellipse cx="27" cy="15" rx="7" ry="8" fill="#F2C230"/><ellipse cx="14" cy="27" rx="5" ry="5.5" fill="#E8AE1E"/><ellipse cx="26" cy="27" rx="5" ry="5.5" fill="#E8AE1E"/><rect x="18.5" y="10" width="3" height="22" rx="1.5" fill="#5A4A1E"/><path d="M19 10 Q16 5 14 5 M21 10 Q24 5 26 5" stroke="#5A4A1E" stroke-width="1.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="i-クモ" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EDE6F5"/><g stroke="#6B4E8A" stroke-width="2" stroke-linecap="round" fill="none"><path d="M16 18 Q9 14 7 9 M16 21 Q8 20 6 18 M16 24 Q9 26 7 31 M17 26 Q13 31 12 35 M24 18 Q31 14 33 9 M24 21 Q32 20 34 18 M24 24 Q31 26 33 31 M23 26 Q27 31 28 35"/></g><circle cx="20" cy="17" r="5" fill="#8C6BB0"/><ellipse cx="20" cy="26" rx="6" ry="7" fill="#6B4E8A"/><circle cx="18" cy="16" r="1.3" fill="#fff"/><circle cx="22" cy="16" r="1.3" fill="#fff"/></symbol>
+<symbol id="i-貝" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCEEF6"/><path d="M20 8 C9 8 7 20 9 27 Q20 34 31 27 C33 20 31 8 20 8 Z" fill="#F4B9A6"/><path d="M20 10 L20 31 M20 10 L13 29 M20 10 L27 29 M20 10 L10 24 M20 10 L30 24" stroke="#D98A72" stroke-width="1.2"/></symbol>
+<symbol id="i-両生類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DFF0D6"/><ellipse cx="20" cy="25" rx="13" ry="9" fill="#7CC36B"/><circle cx="13" cy="15" r="5" fill="#7CC36B"/><circle cx="27" cy="15" r="5" fill="#7CC36B"/><circle cx="13" cy="15" r="2.8" fill="#fff"/><circle cx="27" cy="15" r="2.8" fill="#fff"/><circle cx="13.5" cy="15.5" r="1.4" fill="#1D2A22"/><circle cx="26.5" cy="15.5" r="1.4" fill="#1D2A22"/><path d="M14 26 Q20 30 26 26" stroke="#2E6B45" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="11" cy="24" r="1.8" fill="#F4B9A6"/><circle cx="29" cy="24" r="1.8" fill="#F4B9A6"/></symbol>
+<symbol id="i-爬虫類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EFE9DA"/><path d="M10 30 Q10 22 18 22 Q26 22 26 16 Q26 11 20 11" stroke="#A88B4E" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="21" cy="11" r="5" fill="#A88B4E"/><circle cx="23" cy="10" r="1.3" fill="#1D2A22"/></symbol>
+<symbol id="i-哺乳類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F4E6D8"/><circle cx="12" cy="12" r="5" fill="#A9774E"/><circle cx="28" cy="12" r="5" fill="#A9774E"/><circle cx="20" cy="22" r="11" fill="#C49067"/><ellipse cx="20" cy="26" rx="6" ry="4.5" fill="#F4E6D8"/><circle cx="16" cy="20" r="1.6" fill="#1D2A22"/><circle cx="24" cy="20" r="1.6" fill="#1D2A22"/><circle cx="20" cy="24.5" r="1.6" fill="#1D2A22"/></symbol>
+<symbol id="i-鳥" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCEEF6"/><ellipse cx="19" cy="23" rx="10" ry="8" fill="#fff" stroke="#8AA7B5"/><circle cx="26" cy="15" r="6" fill="#fff" stroke="#8AA7B5"/><circle cx="27.5" cy="14" r="1.3" fill="#1D2A22"/><path d="M32 15 L37 16 L32 17 Z" fill="#F2C230"/><path d="M12 21 Q17 17 23 22" stroke="#8AA7B5" stroke-width="2" fill="none"/><path d="M17 31 L16 35 M21 31 L22 35" stroke="#C98A3A" stroke-width="1.5"/></symbol>
+<symbol id="i-他" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E3EDDA"/><path d="M12 28 C12 16 20 10 30 10 C30 20 24 28 12 28 Z" fill="#5DB074"/><path d="M12 28 L24 16" stroke="#2E6B45" stroke-width="1.6"/></symbol>
+</svg>
+
+<header>
+<div class="wrap">
+<div class="brand"><svg width="36" height="36" aria-hidden="true"><use href="#i-mantis"/></svg><div><h1>敦賀発 いきもの手帖</h1><p>敦賀を拠点に、歩いた先で出会った生き物の記録</p></div></div>
+<nav id="nav" aria-label="ページ">
+<a href="#top">トップ</a><a href="#zukan">図鑑</a><a href="#kiji">記事</a><a href="#map">地図</a><a href="#bosyu">名前募集中</a><a href="#about">このサイトについて</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<section id="v-top">
+<div class="card">
+<div class="stats">
+<a class="st" href="#zukan"><small>種数</small><b id="s-sp">0</b></a>
+<a class="st" href="#zukan"><small>写真</small><b id="s-ph">0</b></a>
+<a class="st w" href="#bosyu"><small>名前募集中</small><b id="s-un">0</b></a>
+</div>
+<div class="chips" id="regchips" style="margin-top:10px"></div>
+</div>
+<div class="card"><div class="lab"><h2>なかまから探す</h2></div><div class="groups" id="topgroups"></div></div>
+<div class="card"><div class="lab"><h2 id="monthTitle">今月見られる生き物</h2><a href="#zukan">すべて見る</a></div><div class="grid" id="monthGrid"></div></div>
+<div class="card"><div class="lab"><h2>記事・新着</h2><a href="#kiji">すべて見る</a></div><ul class="news" id="newsTop"></ul></div>
+<div class="card"><div class="lab"><h2>冒険の地図</h2><a href="#map">大きく見る</a></div><div class="fig" id="mapTop"></div></div>
+</section>
+
+<section id="v-zukan" hidden>
+<div class="card filters">
+<input type="search" id="q" placeholder="名前・科・メモで探す" aria-label="キーワード">
+<div class="groups" id="zgroups"></div>
+<div class="row2"><select id="fReg" aria-label="地域"></select><select id="fEnv" aria-label="環境"></select></div>
+</div>
+<div class="count" id="zcount"></div>
+<div class="grid" id="zgrid"></div>
+</section>
+
+<section id="v-kiji" hidden>
+<div class="card"><div class="lab"><h2>記事</h2></div><p class="empty">記事はまだありません。冒険記や謎解きの記事を書くと、ここに並びます。</p></div>
+<div class="card"><div class="lab"><h2>新着(自動)</h2></div><ul class="news" id="newsAll"></ul></div>
+</section>
+
+<section id="v-map" hidden>
+<div class="card"><div class="lab"><h2>冒険の地図</h2></div><div class="fig" id="mapBig"></div><p class="note" id="mapNote"></p></div>
+<div class="card"><div class="lab"><h2>地域ごとの種数</h2></div><ul class="news" id="regList"></ul></div>
+</section>
+
+<section id="v-bosyu" hidden>
+<div class="card"><div class="lab"><h2>名前募集中</h2></div><p style="margin:0;font-size:14px;color:var(--sub)">名前がわからない生き物です。わかる方は、写真を開いて「名前を教える」から教えてください。</p></div>
+<div class="grid" id="bgrid"></div>
+</section>
+
+<section id="v-about" hidden>
+<div class="card about"><div class="lab"><h2>このサイトについて</h2></div>
+<p>敦賀を拠点に、公園や山、海、冒険先で出会った生き物を写真で記録しています。専門家ではないので、名前には「確実」「たぶん」「不明」の印を付けています。間違いに気づいた方は、教えていただけるとうれしいです。</p>
+<p>珍しい生き物は、保護のため地域を「福井県内」のようにぼかし、撮影日も月までの表示にしています。</p>
+<ol><li>生き物は撮影だけにして、持ち帰りません。</li><li>採集が禁止された場所や私有地には入りません。</li><li>天然記念物などは、触らずに撮影しています。</li></ol>
+</div>
+</section>
+</main>
+<footer>敦賀発 いきもの手帖 · 写真の無断転載はご遠慮ください</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg" id="dlg"></div></div>
+
+<script>
+{
+/* ===== 設定 ===== 台帳の「公開用」シートをCSVで公開したアドレス */
+const CSV_URL=window.CSV_OVERRIDE||"https://docs.google.com/spreadsheets/d/e/2PACX-1vT2dEB9MQr67JCYSeDiE9nAE4yohLLZj4NtKOqmzlAeZq69p-gbslO_k-CDU6Rgog/pub?gid=1272323157&single=true&output=csv";
+let ALL=[];
+function parseCSV(t){const out=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==","){row.push(f);f=""}else if(c=="\n"){row.push(f);out.push(row);row=[];f=""}else if(c!="\r")f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+function toRecs(t){
+  const rows=parseCSV(t),h=(rows.shift()||[]).map(x=>x.trim()),ix=n=>h.indexOf(n),g=(r,n)=>ix(n)<0?"":(r[ix(n)]||"").trim();
+  return rows.filter(r=>g(r,"写真")&&!g(r,"写真").startsWith("#")).map(r=>{
+    let file=g(r,"写真");if(!/\.[a-z0-9]+$/i.test(file))file+=".jpg";
+    const date=g(r,"撮影日"),mm=date.match(/^\d{4}\/(\d{1,2})/),name=g(r,"名前");
+    return {id:file.replace(/\.[a-z0-9]+$/i,""),pub:true,date:date||null,m:mm?+mm[1]:null,name,grp:g(r,"なかま")||"その他の生き物",
+      reg:g(r,"地域"),hid:g(r,"地域非公開")==="○",env:g(r,"環境"),sure:name?(g(r,"確かさ")||"たぶん"):"不明",ord:g(r,"目"),fam:g(r,"科"),
+      st:g(r,"状態"),q:g(r,"写真の質"),rep:g(r,"代表")==="★",memo:g(r,"メモ")};
+  });
+}
+const REGIONS=[{n:"敦賀",x:160,y:66,home:1},{n:"美浜",x:92,y:62},{n:"滋賀",x:150,y:124},{n:"長野",x:296,y:100}];
+const GROUPS=["昆虫","クモ","貝","両生類","爬虫類","鳥","哺乳類"];
+const NOW=new Date().getMonth()+1;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const ic=g=>`#i-${GROUPS.includes(g)?g:"他"}`;
+let S={g:"",reg:"",env:"",q:""};
+
+const recs=()=>ALL;
+function species(){
+  const m=new Map();
+  for(const r of recs()){const k=r.sure!=="不明"?"n:"+r.name:"r:"+r.id;if(!m.has(k))m.set(k,{key:k,name:r.name||"名前不明",unk:r.sure==="不明",recs:[]});m.get(k).recs.push(r)}
+  return [...m.values()].map(s=>{
+    const R=s.recs,rep=R.find(r=>r.rep)||[...R].filter(r=>r.q!=="記録").sort((a,b)=>(b.date||"").localeCompare(a.date||""))[0]||R[0];
+    const months=new Set(R.filter(r=>r.m).map(r=>r.m));
+    return {...s,rep,months,grp:rep.grp,ord:rep.ord,fam:rep.fam,sure:rep.sure,pub:R.some(r=>r.pub),hid:R.some(r=>r.hid)}
+  });
+}
+const band=(months,big)=>`<div class="mb">${Array.from({length:12},(_,i)=>`<i class="${months.has(i+1)?"o":""}${i+1===NOW?" n":""}"></i>`).join("")}</div>${big?`<div class="mbl">${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join("")}</div>`:""}`;
+function card(s){
+  return `<button class="sp" data-k="${esc(s.key)}"><div class="ph"><img loading="lazy" src="photos/${esc(s.rep.id)}_s.jpg" alt="${esc(s.name)}"><svg class="ic" aria-hidden="true"><use href="${ic(s.grp)}"/></svg>${s.unk?'<span class="bd">名前募集中</span>':s.rep.q==="記録"?'<span class="bd">記録写真</span>':""}${s.pub?"":'<span class="np">非公開</span>'}</div>
+  <div class="in"><h3>${esc(s.name)}</h3><div class="f">${esc([s.ord,s.fam].filter(Boolean).join(" / ")||s.grp)}</div>${band(s.months)}</div></button>`;
+}
+function regionCounts(sp){
+  const c={};for(const s of sp){if(s.unk)continue;const rs=new Set(s.recs.filter(r=>!r.hid&&r.reg).map(r=>r.reg));rs.forEach(x=>c[x]=(c[x]||0)+1)}return c;
+}
+function mapSvg(c,big){
+  const mx=Math.max(1,...Object.values(c));
+  const dots=REGIONS.map(r=>{const n=c[r.n]||0,rad=n?12+14*Math.sqrt(n/mx):10,fill=r.home?"#4FA36A":"#fff",tc=r.home?"#fff":"#2E6B45";
+    return `<g><circle cx="${r.x}" cy="${r.y}" r="${rad}" fill="${n||r.home?fill:"#F4F8F1"}" stroke="#2E6B45" stroke-opacity=".25"/><text x="${r.x}" y="${r.y+5}" text-anchor="middle" fill="${n||r.home?tc:"#8AA394"}" font-size="14" font-weight="700">${n}</text>${big?`<text x="${r.x}" y="${r.y+rad+16}" text-anchor="middle" fill="#2E6B45" font-size="12">${esc(r.n)}</text>`:""}</g>`}).join("");
+  return `<svg viewBox="0 0 360 ${big?190:170}" role="img" aria-label="地域ごとの種数の地図"><rect width="360" height="${big?190:170}" fill="#CFE6EF"/><path d="M0 55 Q40 40 70 50 Q95 32 120 46 Q140 40 160 52 Q200 32 240 40 Q290 30 360 34 L360 190 L0 190 Z" fill="#DDEED3"/><ellipse cx="150" cy="124" rx="12" ry="26" fill="#CFE6EF"/>${dots}</svg>`;
+}
+function news(sp,n){
+  const items=sp.filter(s=>!s.unk).map(s=>{const d=s.recs.map(r=>r.date).filter(Boolean).sort()[0];return d&&{s,d}}).filter(Boolean).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,n);
+  return items.length?items.map(({s,d})=>`<li><svg aria-hidden="true"><use href="${ic(s.grp)}"/></svg><span>${esc(s.name)}を初記録</span><small>${esc(d)}</small></li>`).join(""):'<li class="empty">新着はまだありません。</li>';
+}
+function groupsHtml(sp,sel){
+  return GROUPS.map(g=>{const n=sp.filter(s=>s.grp===g&&!s.unk).length;return `<button data-g="${g}" aria-pressed="${sel===g}"><svg aria-hidden="true"><use href="${ic(g)}"/></svg>${g}<br>${n}</button>`}).join("");
+}
+function render(){
+  const sp=species(),named=sp.filter(s=>!s.unk),unk=sp.filter(s=>s.unk),rc=regionCounts(sp);
+  $("s-sp").textContent=named.length;$("s-ph").textContent=recs().length;$("s-un").textContent=unk.length;
+  const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n}));
+  $("regchips").innerHTML=[...REGIONS,...extra].map(r=>`<button class="chip${r.home?" home":""}" data-reg="${esc(r.n)}">${esc(r.n)} ${rc[r.n]||0}</button>`).join("");
+  $("topgroups").innerHTML=groupsHtml(sp,"");
+  $("monthTitle").textContent=`今月見られる生き物(${NOW}月)`;
+  const mon=named.filter(s=>s.months.has(NOW));
+  $("monthGrid").innerHTML=mon.length?mon.slice(0,4).map(card).join(""):`<p class="empty" style="grid-column:1/-1">${NOW}月の記録はまだありません。記録が増えると、ここに自動で並びます。</p>`;
+  $("newsTop").innerHTML=news(sp,3);$("newsAll").innerHTML=news(sp,50);
+  $("mapTop").innerHTML=mapSvg(rc,false);$("mapBig").innerHTML=mapSvg(rc,true);
+  const noReg=named.filter(s=>s.recs.every(r=>!r.reg)).length,hid=named.filter(s=>s.hid).length;
+  $("mapNote").textContent=[hid?`保護のため地域を伏せた ${hid}種は地図に含めていません。`:"",noReg?`地域が未記入の ${noReg}種があります(台帳で地域を選ぶと反映されます)。`:""].join("");
+  $("regList").innerHTML=[...REGIONS,...extra].map(r=>`<li><span>${esc(r.n)}</span><small>${rc[r.n]||0}種</small></li>`).join("");
+  $("bgrid").innerHTML=unk.length?unk.map(card).join(""):'<p class="empty" style="grid-column:1/-1">名前募集中の記録は、今はありません。</p>';
+  const regs=[...new Set(recs().map(r=>r.reg).filter(Boolean))],envs=[...new Set(recs().map(r=>r.env).filter(Boolean))];
+  if(S.reg&&!regs.includes(S.reg))S.reg="";if(S.env&&!envs.includes(S.env))S.env="";
+  $("fReg").innerHTML=`<option value="">すべての地域</option>`+regs.map(x=>`<option ${x===S.reg?"selected":""}>${esc(x)}</option>`).join("");
+  $("fEnv").innerHTML=`<option value="">すべての環境</option>`+envs.map(x=>`<option ${x===S.env?"selected":""}>${esc(x)}</option>`).join("");
+  $("zgroups").innerHTML=groupsHtml(sp,S.g);
+  const q=S.q.trim(),z=sp.filter(s=>(!S.g||s.grp===S.g)&&(!S.reg||s.recs.some(r=>r.reg===S.reg))&&(!S.env||s.recs.some(r=>r.env===S.env))&&(!q||[s.name,s.ord,s.fam,...s.recs.map(r=>r.memo)].join(" ").includes(q)));
+  z.sort((a,b)=>a.unk-b.unk||a.name.localeCompare(b.name,"ja"));
+  $("zcount").textContent=`${z.length}件`;
+  $("zgrid").innerHTML=z.length?z.map(card).join(""):'<p class="empty" style="grid-column:1/-1">条件に合う生き物がいません。条件を減らしてみてください。</p>';
+}
+function openSp(key,rid){
+  const s=species().find(x=>x.key===key);if(!s)return;
+  const cur=s.recs.find(r=>r.id===rid)||s.rep;
+  const ds=s.recs.filter(r=>r.date&&r.m).map(r=>r.date.slice(5)).sort();
+  const md=d=>{const [m,dd]=d.split("/");return dd?`${+m}月${+dd}日`:`${+m}月`};
+  const period=ds.length?(ds[0]===ds[ds.length-1]?md(ds[0]):`${md(ds[0])}〜${md(ds[ds.length-1])}`):"撮影日の記録なし";
+  $("dlg").innerHTML=`<div class="hero"><img src="photos/${esc(cur.id)}.jpg" alt="${esc(s.name)}"><button class="x" id="x" aria-label="閉じる">×</button></div>
+  <div class="body"><h2 id="dTitle">${esc(s.name)}</h2>
+  <span class="tag ${s.unk?"u":""}">${s.unk?"名前募集中":"確かさ:"+esc(s.sure)}</span><span class="tag">${esc(s.grp)}</span>${s.hid?'<span class="tag">地域は保護のため非公開</span>':""}
+  <dl><dt>目・科</dt><dd>${esc([s.ord,s.fam].filter(Boolean).join(" / ")||"—")}</dd>
+  <dt>見かけた期間</dt><dd>${esc(period)}(記録${s.recs.length}件)</dd></dl>
+  <div class="big">${band(s.months,true)}</div>
+  <h3 style="font-size:16px;margin:16px 0 8px">出会いの記録</h3>
+  <div class="thumbs">${s.recs.map(r=>`<button data-r="${esc(r.id)}" aria-current="${r.id===cur.id}"><img src="photos/${esc(r.id)}_s.jpg" alt=""><span>${esc(r.date||"日付なし")}<br>${esc(r.reg||"地域未記入")}${r.env?" · "+esc(r.env):""}<br>${r.q==="記録"?"記録写真":r.q==="作品"?"作品":""}</span></button>`).join("")}</div>
+  ${cur.memo?`<p style="font-size:14px;margin:12px 0 0">${esc(cur.memo)}</p>`:""}
+  <button class="btn ${s.unk?"":"s"}" id="tell">${s.unk?"名前を教える":"名前が違うかも?教える"}</button>
+  <p class="msg" id="tellmsg">本番では、ここからGoogleフォームが開き、どの写真についての連絡かが自動で入ります(プレビューではまだつないでいません)。</p>
+  </div>`;
+  $("ov").classList.add("on");$("ov").dataset.k=key;$("x").focus();
+}
+const close=()=>$("ov").classList.remove("on");
+function route(){
+  const h=(location.hash||"#top").slice(1),ok=["top","zukan","kiji","map","bosyu","about"].includes(h)?h:"top";
+  for(const v of ["top","zukan","kiji","map","bosyu","about"])$("v-"+v).hidden=v!==ok;
+  document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+ok?"page":"false"));
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const sp=t.closest(".sp");if(sp){openSp(sp.dataset.k);return}
+  const th=t.closest(".thumbs button");if(th){openSp($("ov").dataset.k,th.dataset.r);return}
+  if(t.closest("#tell")){$("tellmsg").style.display="block";return}
+  if(t.id==="x"||t.id==="ov"){close();return}
+  const g=t.closest(".groups button");if(g){S.g=g.closest("#zgroups")&&S.g===g.dataset.g?"":g.dataset.g;render();if(location.hash!=="#zukan")location.hash="#zukan";return}
+  const rc=t.closest("#regchips .chip");if(rc){S.reg=rc.dataset.reg;S.g="";render();location.hash="#zukan";return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+$("q").addEventListener("input",e=>{S.q=e.target.value;render()});
+$("fReg").addEventListener("change",e=>{S.reg=e.target.value;render()});
+$("fEnv").addEventListener("change",e=>{S.env=e.target.value;render()});
+window.addEventListener("hashchange",route);
+route();render();
+fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{ALL=toRecs(t);render()})
+.catch(()=>{document.querySelector("main").insertAdjacentHTML("afterbegin",'<div class="card" style="background:var(--warn);color:var(--warnink)">台帳を読み込めませんでした。時間をおいて開き直してください。</div>')});
+}
+</script>
+</body>
+</html>
