@@ -73,6 +73,13 @@ main{padding:14px max(4vw,12px) 40px}
 .filters input,.filters select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .count{font-size:14px;color:var(--sub);margin:12px 2px 8px}
+.mchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mchips button{flex:none;min-width:44px;min-height:38px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--gd);cursor:pointer;font-size:14px;padding:0 10px}
+.mchips button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.flab{font-size:13px;color:var(--sub);margin-bottom:4px}
+.zhead{font-size:18px;margin:14px 2px 0}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.nav.p{left:10px}.nav.n{right:10px}.pos{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
 .fig{position:relative}.fig svg{width:100%;height:auto;display:block;border-radius:10px}
 .lmap{height:230px;border-radius:10px;overflow:hidden;z-index:0;background:var(--band)}#mapBig.lmap{height:min(70vh,460px)}
 .rm{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:14px;border:2px solid #2E6B45;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Noto Sans JP",sans-serif}
@@ -115,7 +122,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <symbol id="i-爬虫類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EFE9DA"/><path d="M10 30 Q10 22 18 22 Q26 22 26 16 Q26 11 20 11" stroke="#A88B4E" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="21" cy="11" r="5" fill="#A88B4E"/><circle cx="23" cy="10" r="1.3" fill="#1D2A22"/></symbol>
 <symbol id="i-哺乳類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F4E6D8"/><circle cx="12" cy="12" r="5" fill="#A9774E"/><circle cx="28" cy="12" r="5" fill="#A9774E"/><circle cx="20" cy="22" r="11" fill="#C49067"/><ellipse cx="20" cy="26" rx="6" ry="4.5" fill="#F4E6D8"/><circle cx="16" cy="20" r="1.6" fill="#1D2A22"/><circle cx="24" cy="20" r="1.6" fill="#1D2A22"/><circle cx="20" cy="24.5" r="1.6" fill="#1D2A22"/></symbol>
 <symbol id="i-鳥" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#DCEEF6"/><ellipse cx="19" cy="23" rx="10" ry="8" fill="#fff" stroke="#8AA7B5"/><circle cx="26" cy="15" r="6" fill="#fff" stroke="#8AA7B5"/><circle cx="27.5" cy="14" r="1.3" fill="#1D2A22"/><path d="M32 15 L37 16 L32 17 Z" fill="#F2C230"/><path d="M12 21 Q17 17 23 22" stroke="#8AA7B5" stroke-width="2" fill="none"/><path d="M17 31 L16 35 M21 31 L22 35" stroke="#C98A3A" stroke-width="1.5"/></symbol>
-<symbol id="i-他" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E3EDDA"/><path d="M12 28 C12 16 20 10 30 10 C30 20 24 28 12 28 Z" fill="#5DB074"/><path d="M12 28 L24 16" stroke="#2E6B45" stroke-width="1.6"/></symbol>
+<symbol id="i-植物" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E3F2D9"/><path d="M20 33 V18" stroke="#3F8A55" stroke-width="2.2" stroke-linecap="round"/><path d="M20 20 C12 20 9 14 10 9 C16 9 20 13 20 20 Z" fill="#7CC36B"/><path d="M20 24 C27 24 31 19 30 13 C24 13 20 17 20 24 Z" fill="#5DB074"/><circle cx="20" cy="16" r="0" fill="none"/></symbol>
+<symbol id="i-地衣類" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#EDF1E4"/><path d="M9 26 C9 18 15 14 20 16 C24 10 32 13 31 20 C35 23 31 30 25 28 C21 33 12 32 9 26 Z" fill="#A9C79A"/><circle cx="16" cy="22" r="2.2" fill="#E8C95A"/><circle cx="24" cy="19" r="1.8" fill="#E8C95A"/><circle cx="26" cy="25" r="1.5" fill="#E8C95A"/></symbol>
+<symbol id="i-コケ" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#E3F2D9"/><path d="M8 30 Q20 22 32 30 Z" fill="#4C9A5E"/><g stroke="#2E6B45" stroke-width="1.4" stroke-linecap="round"><path d="M14 27 V17"/><path d="M20 25 V13"/><path d="M26 27 V17"/></g><g fill="#C98A3A"><circle cx="14" cy="16" r="1.8"/><circle cx="20" cy="12" r="1.8"/><circle cx="26" cy="16" r="1.8"/></g></symbol>
+<symbol id="i-キノコ" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#F4E6D8"/><path d="M8 21 C8 12 32 12 32 21 Z" fill="#C9573A"/><rect x="16" y="21" width="8" height="11" rx="3" fill="#F4E9DA" stroke="#C4A88A"/><circle cx="14" cy="17" r="1.8" fill="#fff"/><circle cx="22" cy="15" r="1.8" fill="#fff"/><circle cx="27" cy="18" r="1.4" fill="#fff"/></symbol>
+<symbol id="i-他" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ECEAE4"/><circle cx="12" cy="20" r="3.2" fill="#8A8478"/><circle cx="20" cy="20" r="3.2" fill="#8A8478"/><circle cx="28" cy="20" r="3.2" fill="#8A8478"/></symbol>
 </svg>
 
 <header>
@@ -138,7 +149,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="chips" id="regchips" style="margin-top:10px"></div>
 </div>
 <div class="card"><div class="lab"><h2>なかまから探す</h2></div><div class="groups" id="topgroups"></div></div>
-<div class="card"><div class="lab"><h2 id="monthTitle">今月見られる生き物</h2><a href="#zukan">すべて見る</a></div><div class="grid" id="monthGrid"></div></div>
+<div class="card"><div class="lab"><h2 id="monthTitle">今月出会った生き物</h2><a href="#zukan" id="monthAll">すべて見る</a></div><div class="grid" id="monthGrid"></div></div>
 <div class="card"><div class="lab"><h2>記事・新着</h2><a href="#kiji">すべて見る</a></div><ul class="news" id="newsTop"></ul></div>
 <div class="card"><div class="lab"><h2>冒険の地図</h2><a href="#map">大きく見る</a></div><div class="lmap" id="mapTop" role="img" aria-label="記録がある地域と種数の地図"></div></div>
 </section>
@@ -148,7 +159,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <input type="search" id="q" placeholder="名前・科・メモで探す" aria-label="キーワード">
 <div class="groups" id="zgroups"></div>
 <div class="row2"><select id="fReg" aria-label="地域"></select><select id="fEnv" aria-label="環境"></select></div>
+<div><div class="flab">撮影した月</div><div class="mchips" id="zmonths" role="group" aria-label="撮影した月"></div><p class="note" style="margin:6px 0 0">撮影した月の記録です。一般的な出現時期とは異なります。</p></div>
 </div>
+<h2 class="zhead" id="zhead" hidden></h2>
 <div class="count" id="zcount"></div>
 <div class="grid" id="zgrid"></div>
 </section>
@@ -165,7 +178,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 <section id="v-bosyu" hidden>
 <div class="card"><div class="lab"><h2>名前募集中</h2></div><p style="margin:0;font-size:14px;color:var(--sub)">名前がわからない生き物です。わかる方は、写真を開いて「名前を教える」から教えてください。</p></div>
-<div class="grid" id="bgrid"></div>
+<div class="card" id="bpick"><div class="lab"><h2>なかまを選ぶ</h2></div><div class="groups" id="bgroups"></div></div>
+<div id="bsel" hidden><div class="lab" style="margin:4px 2px 10px"><h2 id="btitle"></h2><a href="#bosyu" id="bback">なかまの一覧へ戻る</a></div><div class="grid" id="bgrid"></div></div>
 </section>
 
 <section id="v-about" hidden>
@@ -191,19 +205,19 @@ function toRecs(t){
   return rows.filter(r=>g(r,"写真")&&!g(r,"写真").startsWith("#")).map(r=>{
     let file=g(r,"写真");if(!/\.[a-z0-9]+$/i.test(file))file+=".jpg";
     const date=g(r,"撮影日"),mm=date.match(/^\d{4}\/(\d{1,2})/),name=g(r,"名前");
-    return {id:file.replace(/\.[a-z0-9]+$/i,""),pub:true,date:date||null,m:mm?+mm[1]:null,name,grp:g(r,"なかま")||"その他の生き物",
+    return {id:file.replace(/\.[a-z0-9]+$/i,""),pub:true,date:date||null,m:mm?+mm[1]:null,name,grp:(g(r,"なかま")||"その他").replace(/^その他の生き物$/,"その他"),
       reg:g(r,"地域"),hid:g(r,"地域非公開")==="○",env:g(r,"環境"),sure:name?(g(r,"確かさ")||"たぶん"):"不明",ord:g(r,"目"),fam:g(r,"科"),
       st:g(r,"状態"),q:g(r,"写真の質"),rep:g(r,"代表")==="★",memo:g(r,"メモ")};
   });
 }
 /* 地域の位置(緯度・経度)。新しい地域に行ったら1行足す */
 const REGIONS=[{n:"敦賀",lat:35.645,lng:136.055,home:1},{n:"美浜",lat:35.600,lng:135.940},{n:"若狭",lat:35.530,lng:135.900},{n:"小浜",lat:35.495,lng:135.746},{n:"おおい",lat:35.480,lng:135.620},{n:"高浜",lat:35.490,lng:135.550},{n:"南越前",lat:35.830,lng:136.200},{n:"越前",lat:35.970,lng:136.000},{n:"福井",lat:36.060,lng:136.220},{n:"京都",lat:35.010,lng:135.770},{n:"岐阜",lat:35.420,lng:136.760},{n:"石川",lat:36.560,lng:136.650},{n:"滋賀",lat:35.250,lng:136.100},{n:"長野",lat:36.200,lng:138.000}];
-const GROUPS=["昆虫","クモ","貝","両生類","爬虫類","鳥","哺乳類"];
+const GROUPS=["昆虫","クモ","貝","両生類","爬虫類","鳥","哺乳類","植物","地衣類","コケ","キノコ","その他"];
 const NOW=new Date().getMonth()+1;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-const ic=g=>`#i-${GROUPS.includes(g)?g:"他"}`;
-let S={g:"",reg:"",env:"",q:""};
+const ic=g=>`#i-${GROUPS.includes(g)&&g!=="その他"?g:"他"}`;
+let S={g:"",reg:"",env:"",q:"",bg:"",m:0};
 
 const recs=()=>ALL;
 function species(){
@@ -245,8 +259,9 @@ function news(sp,n){
   const items=sp.filter(s=>!s.unk).map(s=>{const d=s.recs.map(r=>r.date).filter(Boolean).sort()[0];return d&&{s,d}}).filter(Boolean).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,n);
   return items.length?items.map(({s,d})=>`<li><svg aria-hidden="true"><use href="${ic(s.grp)}"/></svg><span>${esc(s.name)}を初記録</span><small>${esc(d)}</small></li>`).join(""):'<li class="empty">新着はまだありません。</li>';
 }
-function groupsHtml(sp,sel){
-  return GROUPS.map(g=>{const n=sp.filter(s=>s.grp===g&&!s.unk).length;return `<button data-g="${g}" aria-pressed="${sel===g}"><svg aria-hidden="true"><use href="${ic(g)}"/></svg>${g}<br>${n}</button>`}).join("");
+function groupsHtml(sp,sel,unk){
+  const gs=[...GROUPS.filter(g=>g!=="その他"),...new Set(sp.map(s=>s.grp).filter(g=>!GROUPS.includes(g))),"その他"];
+  return gs.map(g=>{const n=sp.filter(s=>s.grp===g&&(unk?s.unk:!s.unk)).length;return n?`<button data-g="${esc(g)}" aria-pressed="${sel===g}"><svg aria-hidden="true"><use href="${ic(g)}"/></svg>${esc(g)}<br>${n}</button>`:""}).join("")||'<p class="empty">まだありません。</p>';
 }
 function render(){
   const sp=species(),named=sp.filter(s=>!s.unk),unk=sp.filter(s=>s.unk),rc=regionCounts(sp);
@@ -254,7 +269,7 @@ function render(){
   const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n})),shown=[...REGIONS,...extra].filter(r=>rc[r.n]>0);
   $("regchips").innerHTML=shown.map(r=>`<button class="chip${r.home?" home":""}" data-reg="${esc(r.n)}">${esc(r.n)} ${rc[r.n]||0}</button>`).join("");
   $("topgroups").innerHTML=groupsHtml(sp,"");
-  $("monthTitle").textContent=`今月見られる生き物(${NOW}月)`;
+  $("monthTitle").textContent=`${NOW}月に出会った生き物`;
   const mon=named.filter(s=>s.months.has(NOW));
   $("monthGrid").innerHTML=mon.length?mon.slice(0,4).map(card).join(""):`<p class="empty" style="grid-column:1/-1">${NOW}月の記録はまだありません。記録が増えると、ここに自動で並びます。</p>`;
   $("newsTop").innerHTML=news(sp,3);$("newsAll").innerHTML=news(sp,50);
@@ -263,15 +278,20 @@ function render(){
   $("mapNote").textContent=[hid?`保護のため地域を伏せた ${hid}種は地図に含めていません。`:"",noReg?`地域が未記入の ${noReg}種があります(台帳で地域を選ぶと反映されます)。`:""].join("");
   $("regList").innerHTML=shown.length?shown.map(r=>`<li><span>${esc(r.n)}</span><small>${rc[r.n]}種</small></li>`).join(""):'<li class="empty">まだ記録がありません。</li>';
   const miss=extra.map(r=>r.n);if(miss.length)$("mapNote").textContent+=`「${miss.join("・")}」は地図の位置が未登録です。`;
-  $("bgrid").innerHTML=unk.length?unk.map(card).join(""):'<p class="empty" style="grid-column:1/-1">名前募集中の記録は、今はありません。</p>';
+  if(S.bg&&!unk.some(s=>s.grp===S.bg))S.bg="";
+  $("bgroups").innerHTML=unk.length?groupsHtml(sp,"",true):'<p class="empty">名前募集中の記録は、今はありません。</p>';
+  $("bpick").hidden=!!S.bg;$("bsel").hidden=!S.bg;
+  if(S.bg){const list=unk.filter(s=>s.grp===S.bg);$("btitle").textContent=`${S.bg}(${list.length}件)`;$("bgrid").innerHTML=list.map(card).join("")}
   const regs=[...new Set(recs().map(r=>r.reg).filter(Boolean))],envs=[...new Set(recs().map(r=>r.env).filter(Boolean))];
   if(S.reg&&!regs.includes(S.reg))S.reg="";if(S.env&&!envs.includes(S.env))S.env="";
   $("fReg").innerHTML=`<option value="">すべての地域</option>`+regs.map(x=>`<option ${x===S.reg?"selected":""}>${esc(x)}</option>`).join("");
   $("fEnv").innerHTML=`<option value="">すべての環境</option>`+envs.map(x=>`<option ${x===S.env?"selected":""}>${esc(x)}</option>`).join("");
   $("zgroups").innerHTML=groupsHtml(sp,S.g);
-  const q=S.q.trim(),z=sp.filter(s=>(!S.g||s.grp===S.g)&&(!S.reg||s.recs.some(r=>r.reg===S.reg))&&(!S.env||s.recs.some(r=>r.env===S.env))&&(!q||[s.name,s.ord,s.fam,...s.recs.map(r=>r.memo)].join(" ").includes(q)));
+  $("zmonths").innerHTML=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<button data-m="${m}" aria-pressed="${S.m===m}">${m?m+"月":"すべて"}</button>`).join("");
+  const q=S.q.trim(),z=sp.filter(s=>(!S.g||s.grp===S.g)&&(!S.m||s.months.has(S.m))&&(!S.reg||s.recs.some(r=>r.reg===S.reg))&&(!S.env||s.recs.some(r=>r.env===S.env))&&(!q||[s.name,s.ord,s.fam,...s.recs.map(r=>r.memo)].join(" ").includes(q)));
   z.sort((a,b)=>a.unk-b.unk||a.name.localeCompare(b.name,"ja"));
   $("zcount").textContent=`${z.length}件`;
+  $("zhead").hidden=!S.m;if(S.m)$("zhead").textContent=`${S.m}月に出会った生き物(${z.filter(s=>!s.unk).length}種)`;
   $("zgrid").innerHTML=z.length?z.map(card).join(""):'<p class="empty" style="grid-column:1/-1">条件に合う生き物がいません。条件を減らしてみてください。</p>';
 }
 function openSp(key,rid){
@@ -280,7 +300,8 @@ function openSp(key,rid){
   const ds=s.recs.filter(r=>r.date&&r.m).map(r=>r.date.slice(5)).sort();
   const md=d=>{const [m,dd]=d.split("/");return dd?`${+m}月${+dd}日`:`${+m}月`};
   const period=ds.length?(ds[0]===ds[ds.length-1]?md(ds[0]):`${md(ds[0])}〜${md(ds[ds.length-1])}`):"撮影日の記録なし";
-  $("dlg").innerHTML=`<div class="hero"><img src="photos/${esc(cur.id)}.jpg" alt="${esc(s.name)}"><button class="x" id="x" aria-label="閉じる">×</button></div>
+  const ni=NAV.keys.indexOf(key),nv=ni>=0&&NAV.keys.length>1;
+  $("dlg").innerHTML=`<div class="hero"><img src="photos/${esc(cur.id)}.jpg" alt="${esc(s.name)}"><button class="x" id="x" aria-label="閉じる">×</button>${nv?`<span class="pos">${ni+1} / ${NAV.keys.length}</span><button class="nav p" id="prev" aria-label="前の生き物">‹</button><button class="nav n" id="next" aria-label="次の生き物">›</button>`:""}</div>
   <div class="body"><h2 id="dTitle">${esc(s.name)}</h2>
   <span class="tag ${s.unk?"u":""}">${s.unk?"名前募集中":"確かさ:"+esc(s.sure)}</span><span class="tag">${esc(s.grp)}</span>${s.hid?'<span class="tag">地域は保護のため非公開</span>':""}
   <dl><dt>目・科</dt><dd>${esc([s.ord,s.fam].filter(Boolean).join(" / ")||"—")}</dd>
@@ -292,9 +313,18 @@ function openSp(key,rid){
   <button class="btn ${s.unk?"":"s"}" id="tell">${s.unk?"名前を教える":"名前が違うかも?教える"}</button>
   <p class="msg" id="tellmsg">本番では、ここからGoogleフォームが開き、どの写真についての連絡かが自動で入ります(プレビューではまだつないでいません)。</p>
   </div>`;
-  $("ov").classList.add("on");$("ov").dataset.k=key;$("x").focus();
+  const ov=$("ov"),was=ov.classList.contains("on");
+  ov.classList.add("on");ov.dataset.k=key;$("dlg").scrollTop=0;
+  if(!was){try{history.pushState({dlg:1},"")}catch(e){}$("x").focus()}
 }
-const close=()=>$("ov").classList.remove("on");
+let NAV={keys:[]};
+function step(d){const k=$("ov").dataset.k,i=NAV.keys.indexOf(k);if(i<0||NAV.keys.length<2)return;openSp(NAV.keys[(i+d+NAV.keys.length)%NAV.keys.length])}
+const hide=()=>$("ov").classList.remove("on");
+const close=()=>{if(!$("ov").classList.contains("on"))return;if(history.state&&history.state.dlg)history.back();else hide()};
+window.addEventListener("popstate",()=>{if($("ov").classList.contains("on"))hide()});
+{let sx=null,sy=0;const d=$("dlg");
+ d.addEventListener("touchstart",e=>{if(e.target.closest(".thumbs")){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ d.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)step(dx<0?1:-1)},{passive:true});}
 function route(){
   const h=(location.hash||"#top").slice(1),ok=["top","zukan","kiji","map","bosyu","about"].includes(h)?h:"top";
   for(const v of ["top","zukan","kiji","map","bosyu","about"])$("v-"+v).hidden=v!==ok;
@@ -304,14 +334,19 @@ function route(){
 }
 document.addEventListener("click",e=>{
   const t=e.target;
-  const sp=t.closest(".sp");if(sp){openSp(sp.dataset.k);return}
+  const sp=t.closest(".sp");if(sp){const gr=sp.closest(".grid");NAV={keys:gr?[...gr.querySelectorAll(".sp")].map(x=>x.dataset.k):[]};openSp(sp.dataset.k);return}
+  if(t.id==="prev"){step(-1);return}if(t.id==="next"){step(1);return}
+  const mb=t.closest("#zmonths button");if(mb){S.m=+mb.dataset.m;render();return}
+  if(t.id==="monthAll"){e.preventDefault();Object.assign(S,{g:"",reg:"",env:"",q:"",m:NOW});$("q").value="";render();if(location.hash==="#zukan")route();else location.hash="#zukan";return}
   const th=t.closest(".thumbs button");if(th){openSp($("ov").dataset.k,th.dataset.r);return}
   if(t.closest("#tell")){$("tellmsg").style.display="block";return}
   if(t.id==="x"||t.id==="ov"){close();return}
+  const bgb=t.closest("#bgroups button");if(bgb){S.bg=bgb.dataset.g;render();window.scrollTo(0,0);return}
+  if(t.id==="bback"){e.preventDefault();S.bg="";render();window.scrollTo(0,0);return}
   const g=t.closest(".groups button");if(g){S.g=g.closest("#zgroups")&&S.g===g.dataset.g?"":g.dataset.g;render();if(location.hash!=="#zukan")location.hash="#zukan";return}
   const rc=t.closest("#regchips .chip");if(rc){S.reg=rc.dataset.reg;S.g="";render();location.hash="#zukan";return}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 $("q").addEventListener("input",e=>{S.q=e.target.value;render()});
 $("fReg").addEventListener("change",e=>{S.reg=e.target.value;render()});
 $("fEnv").addEventListener("change",e=>{S.env=e.target.value;render()});
