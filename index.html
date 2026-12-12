@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: 観察好きのやさしい手帖。記録はきちんと
    IDEA: 野外観察ノート。カード=標本ラベル、月の帯=観察の暦
@@ -20,8 +20,8 @@
 --warn:light-dark(#FFF4D1,#3A3216);--warnink:light-dark(#7A5A06,#F2D27A);--sun:#F2C230}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.25;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit}
 .wrap{max-width:1100px;margin:0 auto}
 header{background:var(--head);position:sticky;top:0;z-index:5}
@@ -82,7 +82,7 @@ main{padding:14px max(4vw,12px) 40px}
 .nav.p{left:10px}.nav.n{right:10px}.pos{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
 .fig{position:relative}.fig svg{width:100%;height:auto;display:block;border-radius:10px}
 .lmap{height:230px;border-radius:10px;overflow:hidden;z-index:0;background:var(--band)}#mapBig.lmap{height:min(70vh,460px)}
-.rm{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:14px;border:2px solid #2E6B45;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Noto Sans JP",sans-serif}
+.rm{display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:700;font-size:14px;border:2px solid #2E6B45;box-shadow:0 1px 4px rgba(0,0,0,.25);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 .rmw{background:none;border:0}.leaflet-container{font:inherit}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
 .ov{position:fixed;inset:0;background:rgba(10,20,14,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
@@ -191,7 +191,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </main>
 <footer>敦賀発 いきもの手帖 · 写真の無断転載はご遠慮ください</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg" id="dlg"></div></div>
 
 <script>
@@ -211,7 +210,7 @@ function toRecs(t){
   });
 }
 /* 地域の位置(緯度・経度)。新しい地域に行ったら1行足す */
-const REGIONS=[{n:"敦賀",lat:35.645,lng:136.055,home:1},{n:"美浜",lat:35.600,lng:135.940},{n:"若狭",lat:35.530,lng:135.900},{n:"小浜",lat:35.495,lng:135.746},{n:"おおい",lat:35.480,lng:135.620},{n:"高浜",lat:35.490,lng:135.550},{n:"南越前",lat:35.830,lng:136.200},{n:"越前",lat:35.970,lng:136.000},{n:"福井",lat:36.060,lng:136.220},{n:"京都",lat:35.010,lng:135.770},{n:"岐阜",lat:35.420,lng:136.760},{n:"石川",lat:36.560,lng:136.650},{n:"滋賀",lat:35.250,lng:136.100},{n:"長野",lat:36.200,lng:138.000}];
+const REGIONS=[{n:"敦賀",lat:35.645,lng:136.055,home:1},{n:"美浜",lat:35.600,lng:135.940},{n:"若狭",lat:35.530,lng:135.900},{n:"小浜",lat:35.495,lng:135.746},{n:"おおい",lat:35.480,lng:135.620},{n:"高浜",lat:35.490,lng:135.550},{n:"南越前",lat:35.830,lng:136.200},{n:"越前",lat:35.970,lng:136.000},{n:"福井",lat:36.060,lng:136.220},{n:"京都",lat:35.010,lng:135.770},{n:"岐阜",lat:35.420,lng:136.760},{n:"石川",lat:36.560,lng:136.650},{n:"滋賀",lat:35.250,lng:136.100},{n:"長浜",lat:35.381,lng:136.267},{n:"長野",lat:36.200,lng:138.000}];
 const GROUPS=["昆虫","クモ","貝","両生類","爬虫類","鳥","哺乳類","植物","地衣類","コケ","キノコ","その他"];
 const NOW=new Date().getMonth()+1;
 const $=id=>document.getElementById(id);
@@ -220,7 +219,9 @@ const ic=g=>`#i-${GROUPS.includes(g)&&g!=="その他"?g:"他"}`;
 let S={g:"",reg:"",env:"",q:"",bg:"",m:0};
 
 const recs=()=>ALL;
-function species(){
+let SPC=null;
+function species(){if(SPC)return SPC;SPC=build();return SPC}
+function build(){
   const m=new Map();
   for(const r of recs()){const k=r.sure!=="不明"?"n:"+r.name:"r:"+r.id;if(!m.has(k))m.set(k,{key:k,name:r.name||"名前不明",unk:r.sure==="不明",recs:[]});m.get(k).recs.push(r)}
   return [...m.values()].map(s=>{
@@ -231,24 +232,25 @@ function species(){
 }
 const band=(months,big)=>`<div class="mb">${Array.from({length:12},(_,i)=>`<i class="${months.has(i+1)?"o":""}${i+1===NOW?" n":""}"></i>`).join("")}</div>${big?`<div class="mbl">${Array.from({length:12},(_,i)=>`<span>${i+1}</span>`).join("")}</div>`:""}`;
 function card(s){
-  return `<button class="sp" data-k="${esc(s.key)}"><div class="ph"><img loading="lazy" src="photos/${esc(s.rep.id)}_s.jpg" alt="${esc(s.name)}"><svg class="ic" aria-hidden="true"><use href="${ic(s.grp)}"/></svg>${s.unk?'<span class="bd">名前募集中</span>':s.rep.q==="記録"?'<span class="bd">記録写真</span>':""}${s.pub?"":'<span class="np">非公開</span>'}</div>
+  return `<button class="sp" data-k="${esc(s.key)}"><div class="ph"><img loading="lazy" decoding="async" src="photos/${esc(s.rep.id)}_s.jpg" alt="${esc(s.name)}"><svg class="ic" aria-hidden="true"><use href="${ic(s.grp)}"/></svg>${s.unk?'<span class="bd">名前募集中</span>':s.rep.q==="記録"?'<span class="bd">記録写真</span>':""}${s.pub?"":'<span class="np">非公開</span>'}</div>
   <div class="in"><h3>${esc(s.name)}</h3><div class="f">${esc([s.ord,s.fam].filter(Boolean).join(" / ")||s.grp)}</div>${band(s.months)}</div></button>`;
 }
 function regionCounts(sp){
   const c={};for(const s of sp){if(s.unk)continue;const rs=new Set(s.recs.filter(r=>!r.hid&&r.reg).map(r=>r.reg));rs.forEach(x=>c[x]=(c[x]||0)+1)}return c;
 }
-const MAPS={};
+const MAPS={};let LFAIL=false,MAPKEY="";
+function drawMaps(rc,force){const k=JSON.stringify(rc);if(!force&&k===MAPKEY)return;MAPKEY=k;drawMap("mapTop",rc,false);drawMap("mapBig",rc,true)}
 function drawMap(id,c,big){
   const el=$(id),pts=REGIONS.filter(r=>c[r.n]>0);
-  if(typeof L==="undefined"){el.innerHTML='<p class="empty" style="padding:12px">'+(pts.length?pts.map(r=>esc(r.n)+" "+c[r.n]+"種").join("・"):"まだ記録がありません")+"</p>";return}
+  if(typeof L==="undefined"){if(!LFAIL){el.innerHTML='<p class="empty" style="padding:12px">地図を読み込み中…</p>';return}el.innerHTML='<p class="empty" style="padding:12px">'+(pts.length?pts.map(r=>esc(r.n)+" "+c[r.n]+"種").join("・"):"まだ記録がありません")+"</p>";return}
   let m=MAPS[id];
-  if(!m){m=MAPS[id]={map:L.map(el,{zoomControl:big,dragging:big,touchZoom:big,scrollWheelZoom:false,doubleClickZoom:big,boxZoom:false,keyboard:big,attributionControl:true}),layer:null};
+  if(!m){el.innerHTML="";m=MAPS[id]={map:L.map(el,{zoomControl:big,dragging:big,touchZoom:big,scrollWheelZoom:false,doubleClickZoom:big,boxZoom:false,keyboard:big,attributionControl:true}),layer:null};
     L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png",{minZoom:5,maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a>'}).addTo(m.map);}
   if(m.layer)m.layer.remove();
   const mx=Math.max(1,...pts.map(r=>c[r.n]));
   m.layer=L.layerGroup(pts.map(r=>{const n=c[r.n],d=Math.round(30+26*Math.sqrt(n/mx));
     return L.marker([r.lat,r.lng],{icon:L.divIcon({className:"rmw",iconSize:[d,d],html:`<div class="rm" style="width:${d}px;height:${d}px;background:${r.home?"#4FA36A":"#fff"};color:${r.home?"#fff":"#2E6B45"}">${n}</div>`}),title:r.n+" "+n+"種",keyboard:big})
-      .on("click",()=>{S.reg=r.n;S.g="";render();location.hash="#zukan"})
+      .on("click",()=>{Object.assign(S,{g:"",reg:r.n,env:"",q:"",m:0});$("q").value="";render();location.hash="#zukan"})
       .bindTooltip(esc(r.n)+" "+n+"種",{direction:"top",offset:[0,-d/2]})})).addTo(m.map);
   m.pts=pts;fit(id);
 }
@@ -266,14 +268,14 @@ function groupsHtml(sp,sel,unk){
 function render(){
   const sp=species(),named=sp.filter(s=>!s.unk),unk=sp.filter(s=>s.unk),rc=regionCounts(sp);
   $("s-sp").textContent=named.length;$("s-ph").textContent=recs().length;$("s-un").textContent=unk.length;
-  const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n})),shown=[...REGIONS,...extra].filter(r=>rc[r.n]>0);
+  const extra=Object.keys(rc).filter(k=>!REGIONS.some(r=>r.n===k)).map(n=>({n})),shown=[...REGIONS,...extra].filter(r=>rc[r.n]>0).sort((a,b)=>rc[b.n]-rc[a.n]);
   $("regchips").innerHTML=shown.map(r=>`<button class="chip${r.home?" home":""}" data-reg="${esc(r.n)}">${esc(r.n)} ${rc[r.n]||0}</button>`).join("");
   $("topgroups").innerHTML=groupsHtml(sp,"");
   $("monthTitle").textContent=`${NOW}月に出会った生き物`;
   const mon=named.filter(s=>s.months.has(NOW));
   $("monthGrid").innerHTML=mon.length?mon.slice(0,4).map(card).join(""):`<p class="empty" style="grid-column:1/-1">${NOW}月の記録はまだありません。記録が増えると、ここに自動で並びます。</p>`;
   $("newsTop").innerHTML=news(sp,3);$("newsAll").innerHTML=news(sp,50);
-  drawMap("mapTop",rc,false);drawMap("mapBig",rc,true);
+  drawMaps(rc);
   const noReg=named.filter(s=>s.recs.every(r=>!r.reg)).length,hid=named.filter(s=>s.hid).length;
   $("mapNote").textContent=[hid?`保護のため地域を伏せた ${hid}種は地図に含めていません。`:"",noReg?`地域が未記入の ${noReg}種があります(台帳で地域を選ぶと反映されます)。`:""].join("");
   $("regList").innerHTML=shown.length?shown.map(r=>`<li><span>${esc(r.n)}</span><small>${rc[r.n]}種</small></li>`).join(""):'<li class="empty">まだ記録がありません。</li>';
@@ -282,9 +284,10 @@ function render(){
   $("bgroups").innerHTML=unk.length?groupsHtml(sp,"",true):'<p class="empty">名前募集中の記録は、今はありません。</p>';
   $("bpick").hidden=!!S.bg;$("bsel").hidden=!S.bg;
   if(S.bg){const list=unk.filter(s=>s.grp===S.bg);$("btitle").textContent=`${S.bg}(${list.length}件)`;$("bgrid").innerHTML=list.map(card).join("")}
-  const regs=[...new Set(recs().map(r=>r.reg).filter(Boolean))],envs=[...new Set(recs().map(r=>r.env).filter(Boolean))];
+  const rn={};for(const s of sp)new Set(s.recs.map(r=>r.reg).filter(Boolean)).forEach(x=>rn[x]=(rn[x]||0)+1);
+  const regs=Object.keys(rn).sort((a,b)=>rn[b]-rn[a]||REGIONS.findIndex(r=>r.n===a)-REGIONS.findIndex(r=>r.n===b)),envs=[...new Set(recs().map(r=>r.env).filter(Boolean))];
   if(S.reg&&!regs.includes(S.reg))S.reg="";if(S.env&&!envs.includes(S.env))S.env="";
-  $("fReg").innerHTML=`<option value="">すべての地域</option>`+regs.map(x=>`<option ${x===S.reg?"selected":""}>${esc(x)}</option>`).join("");
+  $("fReg").innerHTML=`<option value="">すべての地域</option>`+regs.map(x=>`<option value="${esc(x)}" ${x===S.reg?"selected":""}>${esc(x)}(${rn[x]}種)</option>`).join("");
   $("fEnv").innerHTML=`<option value="">すべての環境</option>`+envs.map(x=>`<option ${x===S.env?"selected":""}>${esc(x)}</option>`).join("");
   $("zgroups").innerHTML=groupsHtml(sp,S.g);
   $("zmonths").innerHTML=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(m=>`<button data-m="${m}" aria-pressed="${S.m===m}">${m?m+"月":"すべて"}</button>`).join("");
@@ -308,7 +311,7 @@ function openSp(key,rid){
   <dt>見かけた期間</dt><dd>${esc(period)}(記録${s.recs.length}件)</dd></dl>
   <div class="big">${band(s.months,true)}</div>
   <h3 style="font-size:16px;margin:16px 0 8px">出会いの記録</h3>
-  <div class="thumbs">${s.recs.map(r=>`<button data-r="${esc(r.id)}" aria-current="${r.id===cur.id}"><img src="photos/${esc(r.id)}_s.jpg" alt=""><span>${esc(r.date||"日付なし")}<br>${esc(r.reg||"地域未記入")}${r.env?" · "+esc(r.env):""}<br>${r.q==="記録"?"記録写真":r.q==="作品"?"作品":""}</span></button>`).join("")}</div>
+  <div class="thumbs">${s.recs.map(r=>`<button data-r="${esc(r.id)}" aria-current="${r.id===cur.id}"><img loading="lazy" decoding="async" src="photos/${esc(r.id)}_s.jpg" alt=""><span>${esc(r.date||"日付なし")}<br>${esc(r.reg||"地域未記入")}${r.env?" · "+esc(r.env):""}<br>${r.q==="記録"?"記録写真":r.q==="作品"?"作品":""}</span></button>`).join("")}</div>
   ${cur.memo?`<p style="font-size:14px;margin:12px 0 0">${esc(cur.memo)}</p>`:""}
   <button class="btn ${s.unk?"":"s"}" id="tell">${s.unk?"名前を教える":"名前が違うかも?教える"}</button>
   <p class="msg" id="tellmsg">本番では、ここからGoogleフォームが開き、どの写真についての連絡かが自動で入ります(プレビューではまだつないでいません)。</p>
@@ -326,7 +329,8 @@ window.addEventListener("popstate",()=>{if($("ov").classList.contains("on"))hide
  d.addEventListener("touchstart",e=>{if(e.target.closest(".thumbs")){sx=null;return}sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
  d.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>60&&Math.abs(dy)<50)step(dx<0?1:-1)},{passive:true});}
 function route(){
-  const h=(location.hash||"#top").slice(1),ok=["top","zukan","kiji","map","bosyu","about"].includes(h)?h:"top";
+  const raw=(location.hash||"#top").slice(1),[h,sub]=raw.split("/"),ok=["top","zukan","kiji","map","bosyu","about"].includes(h)?h:"top";
+  const bg=ok==="bosyu"&&sub?decodeURIComponent(sub):"";if(bg!==S.bg){S.bg=bg;render()}
   for(const v of ["top","zukan","kiji","map","bosyu","about"])$("v-"+v).hidden=v!==ok;
   document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+ok?"page":"false"));
   window.scrollTo(0,0);
@@ -336,24 +340,34 @@ document.addEventListener("click",e=>{
   const t=e.target;
   const sp=t.closest(".sp");if(sp){const gr=sp.closest(".grid");NAV={keys:gr?[...gr.querySelectorAll(".sp")].map(x=>x.dataset.k):[]};openSp(sp.dataset.k);return}
   if(t.id==="prev"){step(-1);return}if(t.id==="next"){step(1);return}
-  const mb=t.closest("#zmonths button");if(mb){S.m=+mb.dataset.m;render();return}
+  const mb=t.closest("#zmonths button");if(mb){const m=+mb.dataset.m;S.m=m&&S.m===m?0:m;render();return}
   if(t.id==="monthAll"){e.preventDefault();Object.assign(S,{g:"",reg:"",env:"",q:"",m:NOW});$("q").value="";render();if(location.hash==="#zukan")route();else location.hash="#zukan";return}
+  const na=t.closest("#nav a");if(na){Object.assign(S,{g:"",reg:"",env:"",q:"",m:0,bg:""});$("q").value="";render();if(location.hash===na.getAttribute("href")){e.preventDefault();window.scrollTo(0,0)}return}
   const th=t.closest(".thumbs button");if(th){openSp($("ov").dataset.k,th.dataset.r);return}
   if(t.closest("#tell")){$("tellmsg").style.display="block";return}
   if(t.id==="x"||t.id==="ov"){close();return}
-  const bgb=t.closest("#bgroups button");if(bgb){S.bg=bgb.dataset.g;render();window.scrollTo(0,0);return}
-  if(t.id==="bback"){e.preventDefault();S.bg="";render();window.scrollTo(0,0);return}
+  const bgb=t.closest("#bgroups button");if(bgb){location.hash="#bosyu/"+encodeURIComponent(bgb.dataset.g);return}
+  if(t.id==="bback"){e.preventDefault();backFromGroup();return}
   const g=t.closest(".groups button");if(g){S.g=g.closest("#zgroups")&&S.g===g.dataset.g?"":g.dataset.g;render();if(location.hash!=="#zukan")location.hash="#zukan";return}
-  const rc=t.closest("#regchips .chip");if(rc){S.reg=rc.dataset.reg;S.g="";render();location.hash="#zukan";return}
+  const rc=t.closest("#regchips .chip");if(rc){Object.assign(S,{g:"",reg:rc.dataset.reg,env:"",q:"",m:0});$("q").value="";render();location.hash="#zukan";return}
 });
 document.addEventListener("keydown",e=>{if(!$("ov").classList.contains("on"))return;if(e.key==="Escape")close();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1)});
 $("q").addEventListener("input",e=>{S.q=e.target.value;render()});
 $("fReg").addEventListener("change",e=>{S.reg=e.target.value;render()});
 $("fEnv").addEventListener("change",e=>{S.env=e.target.value;render()});
 window.addEventListener("hashchange",route);
+function backFromGroup(){if(BGPUSH)history.back();else{history.replaceState(null,"","#bosyu");route()}}
+let BGPUSH=false;window.addEventListener("hashchange",e=>{if(/#bosyu\//.test(location.hash)&&/#bosyu$/.test(e.oldURL))BGPUSH=true;else if(!/#bosyu\//.test(location.hash))BGPUSH=false});
+{let sx=null,sy=0;
+ document.addEventListener("touchstart",e=>{sx=null;if($("ov").classList.contains("on")||!S.bg||location.hash.indexOf("#bosyu/")!==0)return;if(e.target.closest(".chips,.mchips,nav,.groups,.leaflet-container"))return;const x=e.touches[0].clientX;if(x<24)return;sx=x;sy=e.touches[0].clientY},{passive:true});
+ document.addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(dx>70&&Math.abs(dy)<50)backFromGroup()},{passive:true});}
+const CK="ikimono-csv";let cached=null;try{cached=localStorage.getItem(CK)}catch(e){}
+if(cached){ALL=toRecs(cached)}
 route();render();
-fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{ALL=toRecs(t);render()})
-.catch(()=>{document.querySelector("main").insertAdjacentHTML("afterbegin",'<div class="card" style="background:var(--warn);color:var(--warnink)">台帳を読み込めませんでした。時間をおいて開き直してください。</div>')});
+{const ls=document.createElement("script");ls.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+ ls.onload=()=>{MAPKEY="";render();route()};ls.onerror=()=>{LFAIL=true;MAPKEY="";render()};document.body.appendChild(ls);}
+fetch(CSV_URL,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t===cached)return;try{localStorage.setItem(CK,t)}catch(e){}ALL=toRecs(t);SPC=null;render()})
+.catch(()=>{if(cached)return;document.querySelector("main").insertAdjacentHTML("afterbegin",'<div class="card" style="background:var(--warn);color:var(--warnink)">台帳を読み込めませんでした。時間をおいて開き直してください。</div>')});
 }
 </script>
 </body>
